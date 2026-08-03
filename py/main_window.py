@@ -94,7 +94,8 @@ class MainWindow(QMainWindow, form_class):
             query = "DELETE FROM " + table_name + " WHERE file_name = '" + file_name + "'"
             cur.execute(query)
 
+        globals.g_conn.commit()
+
     def upload_pushButton_clicked(self):
         self.upload_w.show();
         
-
