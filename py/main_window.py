@@ -80,14 +80,31 @@ class MainWindow(QMainWindow, form_class):
         #         file_name = self.tableWidget.item(i, 0).text()
         #         self.client_.download_request(table_name, file_name);
 
+    def update_pushButton_clicked(self):
+        cur = globals.g_conn.cursor()
+
+        table_name = self.project_comboBox.currentText()
+        rows = self.tableWidget.rowCount()
+
+        for r in range(rows):
+            file_name = self.tableWidget.item(r, 0).text()
+            description = self.tableWidget.item(r, 1).text()
+            print("\n<", file_name, ">")
+            self.client_.delete_request(table_name, file_name)
+
+            query = "UPDATE " + table_name + " SET description = '" + description + "' " + " WHERE file_name = '" + file_name + "'"
+            cur.execute(query)
+
+        globals.g_conn.commit()
+
     def delete_pushButton_clicked(self):
         cur = globals.g_conn.cursor()
 
         table_name = self.project_comboBox.currentText()
         rows = self.tableWidget.rowCount()
 
-        for i in range(rows):
-            file_name = self.tableWidget.item(i, 0).text()
+        for r in range(rows):
+            file_name = self.tableWidget.item(r, 0).text()
             print("\n<", file_name, ">")
             self.client_.delete_request(table_name, file_name)
 

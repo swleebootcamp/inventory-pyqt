@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>864</width>
+    <width>950</width>
     <height>600</height>
    </rect>
   </property>
@@ -81,6 +81,13 @@
        </widget>
       </item>
       <item>
+       <widget class="QPushButton" name="update_pushButton">
+        <property name="text">
+         <string>Update</string>
+        </property>
+       </widget>
+      </item>
+      <item>
        <widget class="QPushButton" name="delete_pushButton">
         <property name="text">
          <string>Delete</string>
@@ -122,7 +129,7 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>864</width>
+     <width>950</width>
      <height>23</height>
     </rect>
    </property>
@@ -138,12 +145,12 @@
    <slot>query_pushButton_clicked()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>534</x>
-     <y>36</y>
+     <x>493</x>
+     <y>59</y>
     </hint>
     <hint type="destinationlabel">
-     <x>564</x>
-     <y>21</y>
+     <x>490</x>
+     <y>18</y>
     </hint>
    </hints>
   </connection>
@@ -154,12 +161,12 @@
    <slot>download_pushButton_clicked()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>643</x>
-     <y>36</y>
+     <x>595</x>
+     <y>59</y>
     </hint>
     <hint type="destinationlabel">
-     <x>652</x>
-     <y>54</y>
+     <x>596</x>
+     <y>62</y>
     </hint>
    </hints>
   </connection>
@@ -186,8 +193,8 @@
    <slot>upload_pushButton_clicked()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>802</x>
-     <y>30</y>
+     <x>852</x>
+     <y>58</y>
     </hint>
     <hint type="destinationlabel">
      <x>823</x>
@@ -211,6 +218,22 @@
     </hint>
    </hints>
   </connection>
+  <connection>
+   <sender>update_pushButton</sender>
+   <signal>clicked()</signal>
+   <receiver>MainWindow</receiver>
+   <slot>update_pushButton_clicked()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>635</x>
+     <y>44</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>614</x>
+     <y>30</y>
+    </hint>
+   </hints>
+  </connection>
  </connections>
  <slots>
   <slot>query_pushButton_clicked()</slot>
@@ -218,5 +241,6 @@
   <slot>delete_pushButton_clicked()</slot>
   <slot>upload_pushButton_clicked()</slot>
   <slot>project_comboBox_currentTextChanged(QString)</slot>
+  <slot>update_pushButton_clicked()</slot>
  </slots>
 </ui>
