@@ -35,7 +35,7 @@ class MainWindow(QMainWindow, form_class):
         project_details = cur.fetchall()
 
         self.tableWidget.clear()
-        self.tableWidget.setHorizontalHeaderLabels(["filename", "description", "path"])
+        self.tableWidget.setHorizontalHeaderLabels(["filename", "description", "path"])        
         self.tableWidget.setRowCount(len(project_details))
 
         for r, x in enumerate(project_details):
@@ -57,13 +57,11 @@ class MainWindow(QMainWindow, form_class):
         if query_text == "":
             query = "SELECT * FROM " + project_name
         else:
-            if query_type == 'Filename':
+            if query_type == "Filename":
                 query = "SELECT * FROM " + project_name + " WHERE file_name LIKE '%" + query_text + "%'"
-            elif query_type == 'Description':
+            elif query_type == "Description":
                 query = "SELECT * FROM " + project_name + " WHERE description LIKE '%" + query_text + "%'"
 
-
-        print(query)
         self.run_query_and_update_table(query)
 
     def download_pushButton_clicked(self):
@@ -83,19 +81,20 @@ class MainWindow(QMainWindow, form_class):
         #         self.client_.download_request(table_name, file_name);
 
     def delete_pushButton_clicked(self):
+        cur = globals.g_conn.cursor()
+
         table_name = self.project_comboBox.currentText()
         rows = self.tableWidget.rowCount()
+
         for i in range(rows):
             file_name = self.tableWidget.item(i, 0).text()
             print("\n<", file_name, ">")
             self.client_.delete_request(table_name, file_name)
 
+            query = "DELETE FROM " + table_name + " WHERE file_name = '" + file_name + "'"
+            cur.execute(query)
+
     def upload_pushButton_clicked(self):
         self.upload_w.show();
         
-        # files = QFileDialog.getOpenFileNames(self, "Files to upload", "/home", "(*.*)");
-        # with open(files[0], "rb") as f:
-        #     payload = bytearray(f.read())
-        #     print(payload)
-        #     self.client_.upload_request(table_name, file_name, payload)
 

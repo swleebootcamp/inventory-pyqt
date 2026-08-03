@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>MainWindow</string>
+   <string>Experiment data manager</string>
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout">
@@ -82,9 +82,6 @@
       </item>
       <item>
        <widget class="QPushButton" name="delete_pushButton">
-        <property name="enabled">
-         <bool>false</bool>
-        </property>
         <property name="text">
          <string>Delete</string>
         </property>
@@ -92,9 +89,6 @@
       </item>
       <item>
        <widget class="QPushButton" name="upload_pushButton">
-        <property name="enabled">
-         <bool>false</bool>
-        </property>
         <property name="text">
          <string>Upload</string>
         </property>

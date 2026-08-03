@@ -14,6 +14,13 @@ class UploadMainWindow(QMainWindow, form_class):
 
         self.client_ = client
 
+        cur = globals.g_conn.cursor()
+        cur.execute("SELECT project_name FROM project")
+        projects_list = cur.fetchall()
+
+        for x in projects_list:
+            self.project_comboBox.addItem(x[0])
+
     def select_files_toolButton_clicked(self):
         files = QFileDialog.getOpenFileNames(self, "Files to upload", "/home", "(*.*)")[0];
 
@@ -29,6 +36,7 @@ class UploadMainWindow(QMainWindow, form_class):
 
     def upload_pushButton_clicked(self):
         rows = self.tableWidget.rowCount()
+        project = self.project_comboBox.currentText()
 
         ##
         # file_name null check 
@@ -42,20 +50,27 @@ class UploadMainWindow(QMainWindow, form_class):
         ##
         # Update database
         ##
-        globals.g_conn.cursor()
+        cur = globals.g_conn.cursor()
         for r in range(rows):
             file_name = self.tableWidget.item(r, 0).text()
             description = self.tableWidget.item(r, 1).text()
             path = self.tableWidget.item(r, 2).text() + "_upload"
 
-            query = "INSERT INTO "
-
+            query = "INSERT INTO " + project + " VALUES ('" + file_name + "',  '" + description + "', '" + path + "')"
+            cur.execute(query)
+        
+        globals.g_conn.commit()
 
         ##
         # Upload file
         ##
+        table_name = self.project_comboBox.currentText()
 
-        with open(files[0], "rb") as f:
-            payload = bytearray(f.read())
-            print(payload)
-            self.client_.upload_request(table_name, file_name, payload)
+        for r in range(rows):
+            file_name = self.tableWidget.item(r, 0).text()
+            file_path = self.tableWidget.item(r, 2).text()
+
+            with open(file_path, "rb") as f:
+                payload = bytearray(f.read())
+                print(payload)
+                self.client_.upload_request(table_name, file_name, payload)
